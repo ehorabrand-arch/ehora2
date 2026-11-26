@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Outfit:wght@400;600&display=block" rel="stylesheet">
+<style>
+:root{--leaf:#7BA23F;--leaf2:#9CC15A;--dg:#3F5E1F;--wood:#6B4E2E;--cream:#F4F5E6;--ink:#2B2418}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Outfit,sans-serif;color:var(--ink)}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fbfcf2 0%,var(--cream) 55%,#e3e8cc 100%)}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px;opacity:0}
+h1,h2{font-family:Fraunces,serif;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h1{font-size:118px} h2{font-size:104px}
+.sm{font-size:50px;line-height:1.3;margin-top:44px;color:#4a4232}
+.l{display:block;opacity:0}
+.dark{background:var(--ink);color:var(--cream)}
+.dark .sm{color:#d9dcc3}
+.word{font-family:Fraunces,serif;font-weight:800;font-size:250px;color:var(--wood);letter-spacing:.04em;text-align:center}
+.word sup{font-size:50px;vertical-align:top;position:relative;top:40px}
+.tag{font-size:44px;text-align:center;color:var(--dg);letter-spacing:.3em;margin-top:20px}
+.big{font-family:Fraunces,serif;font-weight:800;font-size:330px;color:var(--leaf2);line-height:.9}
+.pill{display:inline-block;margin-top:70px;background:var(--leaf);color:#14200a;font-weight:600;font-size:50px;padding:30px 60px;border-radius:999px}
+.toes{position:absolute;left:50%;top:60%;transform:translateX(-50%)}
+svg{overflow:visible}</style></head><body><div id="bg"></div>
+
+<div class="s" id="s1"><h1><span class="l">¿Cuánto tiempo</span><span class="l">llevan tus pies</span><span class="l" style="color:var(--wood)">encerrados?</span></h1></div>
+
+<div class="s" id="s2" style="align-items:center">
+<svg id="foot" width="380" height="520" viewBox="0 0 380 520"></svg>
+<div class="word" id="word">KORA<sup>®</sup></div><div class="tag" id="tag">CALZADO BAREFOOT</div></div>
+
+<div class="s" id="s3"><h2><span class="l">Los dedos</span><span class="l" style="color:var(--dg)">por fin se abren.</span></h2>
+<svg id="toes" style="margin-top:90px" width="700" height="300" viewBox="0 0 700 300"></svg></div>
+
+<div class="s" id="s4"><h2><span class="l">Notas el suelo.</span></h2>
+<p class="sm l">Suela flexible, como si fueras descalzo, pero protegido.</p>
+<svg id="ground" width="860" height="160" viewBox="0 0 860 160" style="margin-top:80px"><path id="gp" d="" fill="none" stroke="#6B4E2E" stroke-width="10" stroke-linecap="round"/></svg></div>
+
+<div class="s dark" id="s5"><p class="sm l" style="margin:0 0 30px">No te digo que sea magia.</p><h2><span class="l">Te digo que yo</span><span class="l" style="color:var(--leaf2)">no vuelvo atrás.</span></h2></div>
+
+<div class="s dark" id="s6"><p class="l" style="font-size:54px;letter-spacing:.35em;color:#d9dcc3">BLACK FRIDAY</p>
+<div class="big l">3x2</div>
+<h2 class="l" style="font-size:80px">en todo el calzado</h2>
+<p class="sm l">Elige 3 pares y paga solo 2.</p>
+<div class="l"><span class="pill">Enlace en la bio</span></div>
+<p class="l" style="font-size:30px;margin-top:40px;color:#9a9c86">Consulta condiciones en la web · KORA®</p></div>
+
+<script>
+const E=t=>1-Math.pow(1-Math.min(Math.max(t,0),1),3);
+const leaf=(x,y,w,h,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 ${-h/2} C ${w/2} ${-h/4}, ${w/2} ${h/4}, 0 ${h/2} C ${-w/2} ${h/4}, ${-w/2} ${-h/4}, 0 ${-h/2}Z" fill="${c}"/><path d="M0 ${-h/2+6} L0 ${h/2-6}" stroke="#4f7424" stroke-width="2.5"/></g>`;
+// footprint of leaves: 5 toes + sole
+const toes=[[70,60,62,90],[150,40,44,64],[210,52,38,56],[262,72,32,48],[305,100,28,40]];
+const sole=[];for(let i=0;i<22;i++){const t=i/21;const cx=150+Math.sin(t*3.1)*40+t*30,cy=170+t*300;const sp=70-Math.abs(t-.35)*60;sole.push([cx+((i%3)-1)*sp,cy,58,96,(i%2?25:-25)+((i%3)-1)*20]);}
+const items=[...toes.map(a=>[...a,0]),...sole];
+const cols=['#7BA23F','#9CC15A','#8DB34B','#6E9536'];
+function foot(p){return items.map((a,i)=>{const k=E(p*items.length/6-i/6);if(k<=0)return'';return `<g opacity="${k}" transform="translate(${a[0]} ${a[1]}) scale(${.95+.05*k}) translate(${-a[0]} ${-a[1]})">${leaf(a[0],a[1],a[2],a[3],a[4],cols[i%4])}</g>`}).join('')}
+const spans=[[0,3.2],[3.2,7],[7,10.6],[10.6,14.2],[14.2,17.4],[17.4,22]];
+function show(id,t,a,b){const el=document.getElementById(id);const fi=E((t-a)/.35),fo=E((t-(b-.3))/.3);const o=b>=22?fi:fi*(1-fo);el.style.opacity=o;el.style.transform=`translateY(${(1-fi)*30-fo*20}px)`;return t-a}
+function lines(id,lt,step=.28,d=.5){document.querySelectorAll('#'+id+' .l').forEach((e,i)=>{const k=E((lt-.15-i*step)/d);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*40}px)`})}
+window.render=t=>{
+ document.querySelectorAll('.s').forEach(s=>s.style.opacity=0);
+ spans.forEach(([a,b],i)=>{if(t>=a-0.01&&t<b){const id='s'+(i+1);const lt=show(id,t,a,b);
+  if(i==0)lines(id,lt,.35);
+  if(i==1){document.getElementById('foot').innerHTML=foot(Math.min(lt/1.8,1));const k=E((lt-1.4)/.6);word.style.opacity=k;word.style.transform=`translateY(${(1-k)*30}px)`;tag.style.opacity=E((lt-1.9)/.5)}
+  if(i==2){lines(id,lt,.3);const k=E((lt-.8)/1.4);let h='';for(let j=0;j<5;j++){const sp=60+70*k;const x=350+(j-2)*sp+(j-2)*(j-2)*0;h+=leaf(x,150,60-j*0+(j==0?20:0),110-Math.abs(j-2)*8,(j-2)*(4+16*k),cols[j%4])}document.getElementById('toes').innerHTML=h}
+  if(i==3){lines(id,lt,.35);const k=E((lt-.9)/1.2);let d='M20 80';for(let x=20;x<=840;x+=20){const y=80+Math.sin(x/45)*22*Math.sin(Math.min(1,(x/840)/k||0)*Math.PI/1)*(x/840<=k?1:0);d+=` L${x} ${x/840<=k?80+Math.sin(x/38)*24:80}`}gp.setAttribute('d',d);gp.style.opacity=k>0?1:0}
+  if(i==4)lines(id,lt,.5);
+  if(i==5)lines(id,lt,.3);
+ }});
+ bg.style.opacity=1;
+};
+</script></body></html>
