@@ -40,7 +40,9 @@
             <h3 class="em-card__title"><a href="{{ link }}">{{ title | escape }}</a></h3>
             {%- if block.settings.benefit != blank -%}<p class="em-card__benefit">{{ block.settings.benefit | escape }}</p>{%- endif -%}
             <p class="em-card__price">
-              {%- if product != blank -%}
+              {%- if product != blank and product.tags contains 'proximamente' -%}
+                Próximamente
+              {%- elsif product != blank -%}
                 {%- if product.price_varies -%}Desde {% endif -%}{{ product.price_min | money }}
               {%- else -%}
                 {{ section.settings.no_price_label | escape }}
@@ -48,7 +50,9 @@
             </p>
           </div>
           <div class="em-card__cta">
-            {%- if product != blank -%}
+            {%- if product != blank and product.tags contains 'proximamente' -%}
+              <span class="ehora-soon-btn" aria-disabled="true">Próximamente</span>
+            {%- elsif product != blank -%}
               {%- render 'ehora-quick-add', product: product, section_id: section.id -%}
             {%- else -%}
               <a href="{{ link }}" class="button button--secondary button--full-width">{{ section.settings.fallback_button | escape }}<span class="visually-hidden">: {{ title | escape }}</span></a>

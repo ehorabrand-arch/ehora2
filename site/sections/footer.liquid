@@ -112,17 +112,16 @@
                         {%- if contact_page != blank -%}
                           <li><a href="{{ contact_page.url }}" class="link link--text list-menu__item list-menu__item--link">Contacto</a></li>
                         {%- endif -%}
-                        {%- if shop.shipping_policy.body != blank -%}
-                          <li><a href="{{ shop.shipping_policy.url }}" class="link link--text list-menu__item list-menu__item--link">Política de envío</a></li>
+                        {%- for policy in shop.policies -%}
+                          {%- if policy.body != blank -%}
+                            <li><a href="{{ policy.url }}" class="link link--text list-menu__item list-menu__item--link">{{ policy.title | escape }}</a></li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                        {%- if pages['aviso-legal'] != blank -%}
+                          <li><a href="{{ pages['aviso-legal'].url }}" class="link link--text list-menu__item list-menu__item--link">Aviso legal</a></li>
                         {%- endif -%}
-                        {%- if shop.refund_policy.body != blank -%}
-                          <li><a href="{{ shop.refund_policy.url }}" class="link link--text list-menu__item list-menu__item--link">Política de devoluciones</a></li>
-                        {%- endif -%}
-                        {%- if shop.privacy_policy.body != blank -%}
-                          <li><a href="{{ shop.privacy_policy.url }}" class="link link--text list-menu__item list-menu__item--link">Privacidad</a></li>
-                        {%- endif -%}
-                        {%- if shop.terms_of_service.body != blank -%}
-                          <li><a href="{{ shop.terms_of_service.url }}" class="link link--text list-menu__item list-menu__item--link">Términos del servicio</a></li>
+                        {%- if pages['politica-de-cookies'] != blank -%}
+                          <li><a href="{{ pages['politica-de-cookies'].url }}" class="link link--text list-menu__item list-menu__item--link">Política de cookies</a></li>
                         {%- endif -%}
                       {%- endif -%}
                     </ul>

@@ -4,6 +4,9 @@
   Los datos que faltan se muestran solo en el editor del tema, nunca a los clientes.
 {%- endcomment -%}
 {%- assign h = page.handle -%}
+{%- if page.content != blank -%}
+  {%- assign h = '' -%}
+{%- endif -%}
 {%- if h == 'nosotros' or h == 'sobre-nosotros' or h == 'about' or h == 'about-us' -%}
   <div class="ehora-page__grid">
     <section class="ehora-page__card">

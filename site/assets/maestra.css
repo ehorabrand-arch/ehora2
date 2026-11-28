@@ -832,3 +832,24 @@ html, body { max-width: 100%; overflow-x: clip; }
 .eg__empty-dot { width: 7rem; height: 7rem; border-radius: 50%; background: var(--dot, #ccc); border: 0.8rem solid var(--ring, var(--dot, #ccc)); box-shadow: 0 0 0 1px rgba(32, 35, 33, 0.22); }
 .eg__empty-title { margin: 0; font-family: var(--font-heading-family); font-size: 2.4rem; color: #0A2A1E; }
 .eg__empty-text { margin: 0 0 1rem; max-width: 30ch; line-height: 1.5; }
+
+/* Producto «Próximamente» (etiqueta de producto: proximamente) */
+.ehora-soon-price { margin: 0; font-family: var(--font-heading-family); font-size: 1.8rem; font-style: italic; color: #123F2E; }
+.ehora-soon-cta { display: grid; gap: 1rem; margin-top: 1rem; }
+.ehora-soon-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 4.8rem; padding: 0 2.4rem; border: 1px dashed rgba(10, 42, 30, 0.55); border-radius: 999px; color: #0A2A1E; font-size: 1.3rem; letter-spacing: 0.14em; text-transform: uppercase; background: rgba(10, 42, 30, 0.04); cursor: default; }
+.ehora-soon-note { margin: 0; font-size: 1.3rem; line-height: 1.5; color: rgba(32, 35, 33, 0.8); }
+.is-soon .badge { display: none; }
+.is-soon .card__inner { opacity: 0.92; }
+
+.ehora-chead .ehora-chead__inner { padding-top: 5.2rem; padding-bottom: 4rem; }
+
+/* Páginas escritas en el editor de Shopify: acordeones de preguntas y títulos */
+.main-page-title + .rte h2, .rte h2 { font-family: var(--font-heading-family); font-weight: 400; color: #0A2A1E; margin-top: 3.2rem; }
+.rte details { border-bottom: 1px solid rgba(32, 35, 33, 0.15); }
+.rte details:first-of-type { border-top: 1px solid rgba(32, 35, 33, 0.15); }
+.rte summary { display: flex; justify-content: space-between; gap: 1.6rem; padding: 1.8rem 0; min-height: 4.4rem; font-family: var(--font-heading-family); font-size: 1.9rem; cursor: pointer; list-style: none; color: #0A2A1E; }
+.rte summary::-webkit-details-marker { display: none; }
+.rte summary::after { content: '+'; font-size: 2.4rem; line-height: 1; transition: transform 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+.rte details[open] summary::after { transform: rotate(45deg); }
+.rte details p { margin: 0 0 1.8rem; max-width: 62ch; }
+.rte details ul { margin: 0 0 1.8rem; }

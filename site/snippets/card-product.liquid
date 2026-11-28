@@ -42,7 +42,7 @@
   -%}
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
-    <div class="card-wrapper product-card-wrapper underline-links-hover">
+    <div class="card-wrapper product-card-wrapper underline-links-hover{% if card_product.tags contains 'proximamente' %} is-soon{% endif %}">
       <div
         class="
           card card--{{ settings.card_style }}
@@ -231,7 +231,11 @@
                   <span class="ehora-card__dots-text">{{ color_option_card.values.size }} colores</span>
                 </span>
               {%- endif -%}
-              {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {%- if card_product.tags contains 'proximamente' -%}
+                <span class="ehora-soon-price">Próximamente</span>
+              {%- else -%}
+                {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {%- endif -%}
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid
@@ -316,7 +320,9 @@
             </div>
           </div>
           {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
-          {% if quick_add == 'standard' %}
+          {% if card_product.tags contains 'proximamente' %}
+            <div class="ehora-soon-cta"><span class="ehora-soon-btn" aria-disabled="true">Próximamente</span></div>
+          {% elsif quick_add == 'standard' %}
             <div class="quick-add no-js-hidden">
               {%- liquid
                 assign qty_rules = false
